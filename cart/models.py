@@ -1,11 +1,11 @@
 from django.db import models
 from shared.models import TimeStampMixin
-from django.contrib.auth.models import User
+from account.models import Customer
 from product.models import ProductVariant,Product
 
 class Cart(TimeStampMixin):
     user = models.OneToOneField(
-        to=User,
+        to=Customer,
         on_delete=models.CASCADE,
         related_name='cart'
 
@@ -18,15 +18,13 @@ class CartItem(TimeStampMixin):
         on_delete=models.CASCADE,
         related_name='item'
     )
-    product = models.ForeignKey(
-        to=Product,
-        on_delete=models.CASCADE
-    )
     variant = models.ForeignKey(
         to=ProductVariant,
         on_delete=models.CASCADE
     )
-    quantity = models.PositiveIntegerField()
+    quantity = models.PositiveIntegerField(default=1)
 
+    class Meta:
+        unique_together=('cart','variant')
     def __str__(self):
-        return f"{self.product.product_name} - {self.variant}"
+        return f"Cart item - {self.variant.product.product_name} - {self.variant}"
