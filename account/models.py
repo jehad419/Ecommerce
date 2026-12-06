@@ -20,6 +20,9 @@ class Customer(TimeStampMixin):
 
     )
 
+    def __str__(self):
+        return self.user.username
+
 class CustomerAddress(TimeStampMixin):
     customer = models.ForeignKey(
         Customer,
@@ -27,3 +30,6 @@ class CustomerAddress(TimeStampMixin):
         related_name='addresses'
     )
     address = models.TextField()
+
+    def __str__(self):
+        return self.address 
