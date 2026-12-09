@@ -36,25 +36,52 @@
 
                     <hr>
                     <h5>Price Range</h5>
-                    <input type="range" class="form-range" min="0" max="10000" value="5000" id="priceRange">
-                    <p>Up to ৳<span id="priceValue">5000</span></p>
-
+                    <form method="GET">
+                        <input
+                            type="range"
+                            class="form-range"
+                            min="0"
+                            max="{{highest_price}}"
+                            value="{{ request.GET.max_price|default:default_price }}"
+                            id="priceRange"
+                            name="max_price"
+                            oninput="priceValue.innerText = this.value"
+                            onchange="this.form.submit()">
+                        <p>Up to ৳<span id="priceValue">{{ request.GET.max_price | default:highest_price}}</span></p>
+                    </form>
                     <hr>
                     <h5>Availability</h5>
-                    <div class="form-check"><input class="form-check-input" type="checkbox" id="stock"><label class="form-check-label" for="stock">In Stock</label></div>
+                    <form method="GET">
+                        <div class="form-check">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                id="stock"
+                                name="availability"
+                                value="in_stock"
+                                onchange="this.form.submit()"
+                                {% if request.GET.availability == 'in_stock' %}checked{% endif %}>
+                            
+                            <label class="form-check-label" for="stock">
+                                In Stock
+                            </label>
+                        </div>
+                    </form>
                 </div>
             </aside>
 
             <div class="col-lg-9">
                 <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
                     <p class="mb-0 text-muted">Showing {{total_count}} products</p>
-                    <select class="form-select sort-select">
-                        <option>Default sorting</option>
-                        <option>Price: Low to High</option>
-                        <option>Price: High to Low</option>
-                        <option>Newest Arrivals</option>
-                        <option>Most Popular</option>
-                    </select>
+                    <form method="GET">
+                        <select name="sort" class="form-select sort-select" onchange="this.form.submit()">
+                            <option value="">Default sorting</option>
+                            <option value="price_low">Price: Low to High</option>
+                            <option value="price_high">Price: High to Low</option>
+                            <option value="newest">Newest Arrivals</option>
+                        </select>
+                    </form>
+
                 </div>
 
                 <div class="row g-4">
@@ -76,7 +103,7 @@
                             </div>
                             
                             
-                            <div class="product-info"><small>{{product.product_category | upper}}</small><h6><a href="product-detail.html">{{product.product_name}}</a></h6><div class="product-price">৳{{product.price | floatformat:0}}</div><button class="btn btn-dark w-100 add-to-cart">Add to Cart</button></div>
+                            <div class="product-info"><small>{{product.product_category | upper}}</small><h6><a href="{% url 'product_detail' product.slug %}">{{product.product_name}}</a></h6><div class="product-price">৳{{product.price | floatformat:0}}</div><button class="btn btn-dark w-100 add-to-cart">Add to Cart</button></div>
                         </div>
                     </div>
                     {% endfor %}

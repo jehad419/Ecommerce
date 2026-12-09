@@ -27,6 +27,7 @@ class Product(TimeStampMixin):
         max_length=255,
         unique=True
     )
+    summary = models.CharField(max_length=255)
     description = models.TextField()
     price = models.DecimalField(max_digits=10,decimal_places=2)
     stripe_product_id = models.CharField(max_length=200,null=True,blank=True)

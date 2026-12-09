@@ -1,0 +1,74 @@
+<div class="tab-pane fade" id="reviews">
+
+    {% for review in reviews %}
+
+        <div class="review-item">
+            <strong>{{ review.customer }}</strong>
+
+            <div class="rating">
+                {% if review.rating == 5 %}★★★★★
+                {% elif review.rating == 4 %}★★★★☆
+                {% elif review.rating == 3 %}★★★☆☆
+                {% elif review.rating == 2 %}★★☆☆☆
+                {% elif review.rating == 1 %}★☆☆☆☆
+                {% endif %}
+            </div>
+
+            <p>{{ review.comment }}</p>
+
+            <small class="text-muted">
+                {{ review.created_at|date:"d M, Y" }}
+            </small>
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p class="text-muted">No reviews yet. Be the first to review!</p>
+
+    {% endfor %}
+
+
+    <h5 class="mt-4">Write a Review</h5>
+
+    {% if user.is_authenticated %}
+
+        <form method="POST" action="{% url 'submit_review' product.id %}">
+            {% csrf_token %}
+
+            <label class="form-label">Your Rating</label>
+
+            <select name="rating" class="form-select mb-3" required>
+                <option value="">Select Rating</option>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+            </select>
+
+            <textarea
+                name="comment"
+                class="form-control mb-3"
+                rows="4"
+                placeholder="Share your experience..."
+                required></textarea>
+
+            <button class="btn btn-dark" type="submit">
+                Submit Review
+            </button>
+
+        </form>
+
+    {% else %}
+
+        <p>Please login to write a review.</p>
+
+        <a href="{% url 'login' %}" class="btn btn-dark">
+            Login
+        </a>
+
+    {% endif %}
+
+</div>
