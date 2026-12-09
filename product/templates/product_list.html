@@ -103,7 +103,7 @@
                             </div>
                             
                             
-                            <div class="product-info"><small>{{product.product_category | upper}}</small><h6><a href="product-detail.html">{{product.product_name}}</a></h6><div class="product-price">৳{{product.price | floatformat:0}}</div><button class="btn btn-dark w-100 add-to-cart">Add to Cart</button></div>
+                            <div class="product-info"><small>{{product.product_category | upper}}</small><h6><a href="{% url 'product_detail' product.slug %}">{{product.product_name}}</a></h6><div class="product-price">৳{{product.price | floatformat:0}}</div><button class="btn btn-dark w-100 add-to-cart">Add to Cart</button></div>
                         </div>
                     </div>
                     {% endfor %}

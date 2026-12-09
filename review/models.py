@@ -31,4 +31,4 @@ class Review(TimeStampMixin):
     comment = models.TextField(blank=True,null=True)
 
     def __str__(self):
-        return f"{self.customer.username} - {self.product.product_name} ({self.rating}/5)"
+        return f"{self.customer.user} - {self.product.product_name} ({self.rating}/5)"

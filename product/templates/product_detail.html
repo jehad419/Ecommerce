@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}
+    Product Detail | DESIRED
+{% endblock title %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <div class="mb-4 text-muted"> <a href="{% url 'product_list' %}">←Home</a> / {{product.product_category}}</div>
+
+        <div class="row g-5">
+            <div class="col-lg-6">
+            <div class="detail-main-image">
+                {% with first_image=product_images.first %}
+                    {% if first_image %}
+                        <img
+                            id="mainProductImage"
+                            src="{{ first_image.image.url }}"
+                            alt="{{ product.product_name }}"
+                        >
+                    {% endif %}
+                {% endwith %}
+            </div>
+
+            <div class="row g-2 mt-2">
+
+                {% for product_image in product_images %}
+                    <div class="col-3">
+                        <img
+                            class="gallery-thumb {% if forloop.first %}active{% endif %}"
+                            src="{{ product_image.image.url }}"
+                            onclick="changeImage(this)">
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+            <div class="col-lg-6 product-detail-info">
+                <span class="eyebrow">DESIRED ESSENTIALS</span>
+                <h1>{{product.product_name}}</h1>
+                <div class="rating mb-3">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= average_rating %}
+                            <span class="text-warning">★</span>
+                        {% else %}
+                            <span class="text-secondary">★</span>
+                        {% endif %}
+                    {% endfor %}
+                    <span>({{ review_count }} Reviews)</span>
+                    </div>
+                <h3 class="detail-price">৳ {{product.price | floatformat:0}} <del>৳{{discount_price | floatformat:1}}</del></h3>
+                <p class="text-muted">{{product.summary}}</p>
+
+                <hr>
+                <h6>Select Color</h6>
+                <div class="color-options">
+                    {% for variant in product.variants.all %}
+                        <button
+                            class="color-dot {% if forloop.first %}selected{% endif %}"
+                            style="background: {{ variant.color }};"
+                            data-color="{{ variant.color }}"
+                            title="{{ variant.color }}">
+                        </button>
+                    {% endfor %}
+                </div>
+                <p class="small text-muted" id="selectedColor">
+                    Selected: {{ product.variants.first.color }}
+                </p>
+
+                <h6 class="mt-4">Select Size</h6>
+               <div class="size-options">
+                    {% for variant in product.variants.all %}
+                        <button
+                            class="size-btn {% if forloop.first %}selected{% endif %}"
+                            data-variant-id="{{ variant.id }}"
+                            data-size="{{ variant.name }}">
+                            {{ variant.name }}
+                        </button>
+                    {% endfor %}
+                </div>
+
+                <div class="mt-4">
+                    {% if product.variants.first.stock > 0 %}
+                        <span class="stock-status text-success">
+                            <i class="bi bi-check-circle-fill"></i>
+                            In Stock
+                        </span>
+                    {% else %}
+                        <span class="stock-status text-danger">
+                            <i class="bi bi-x-circle-fill"></i>
+                            Out of Stock
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="d-flex gap-3 mt-4 align-items-center">
+
+                    <div class="quantity-control">
+                        <button type="button" class="qty-minus">−</button>
+
+                        <input
+                            type="number"
+                            value="1"
+                            min="1"
+                            max="1"
+                            id="quantity">
+                        <button type="button" class="qty-plus">+</button>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-dark flex-grow-1 add-to-cart"
+                        id="addToCart">
+                        Add to Cart
+                    </button>
+                </div>
+
+                <button class="btn btn-outline-dark w-100 mt-3" onclick="location.href='cart.html'">Buy Now</button>
+
+                <hr class="my-4">
+                <p><i class="bi bi-truck me-2"></i> Free shipping on orders over ৳2,000</p>
+                <p><i class="bi bi-arrow-repeat me-2"></i> Easy return within 7 days</p>
+                <p><i class="bi bi-shield-check me-2"></i> Secure checkout</p>
+            </div>
+        </div>
+
+        <div class="mt-5 pt-5">
+            <ul class="nav nav-tabs" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#description">Description</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#reviews">Reviews ({{review_count}})</button></li>
+            </ul>
+
+            <div class="tab-content p-4 border border-top-0">
+                <div class="tab-pane fade show active" id="description">
+                    <h5>Product Description</h5>
+                    <p>{{product.description}}</p>
+                    
+                </div>
+                {% include "reviews.html" %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

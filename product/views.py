@@ -1,7 +1,7 @@
-from django.shortcuts import render
-from product.models import Product , Category
-from django.db.models import Q , Count ,Max
-
+from django.shortcuts import render , get_object_or_404
+from product.models import Product , Category, ProductImg
+from django.db.models import Q , Count ,Max , Avg
+from decimal import Decimal
 def product_list(request):
     query = request.GET.get('q','').strip()
     category_slug = request.GET.getlist('category')
@@ -66,3 +66,26 @@ def product_list(request):
     }
 
     return render(request,"product_list.html",context)
+
+
+
+def product_detail(request , slug):
+    product = get_object_or_404(Product , slug=slug)
+    reviews = product.reviews.select_related('customer').all()
+    review_info = reviews.aggregate(
+        total_reviews=Count('id'),
+        average_rating=Avg('rating'))
+    product_images = ProductImg.objects.filter(
+        variant__product=product)
+    
+    price = product.price
+    discount_price = price * Decimal(1.20)
+    context = {
+       'product':product,
+       'reviews': reviews,
+       'review_count': review_info['total_reviews'],
+       'average_rating': review_info['average_rating'] or 0,
+       'product_images':product_images,
+       'discount_price':discount_price
+    }
+    return render(request , "product_detail.html", context)

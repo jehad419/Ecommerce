@@ -201,3 +201,52 @@ function changeImage(element) {
 
     element.classList.add("active");
 }
+const quantityInput = document.getElementById("quantity");
+const minusBtn = document.querySelector(".qty-minus");
+const plusBtn = document.querySelector(".qty-plus");
+
+minusBtn.addEventListener("click", () => {
+    let quantity = Number(quantityInput.value);
+    let min = Number(quantityInput.min);
+
+    if (quantity > min) {
+        quantityInput.value = quantity - 1;
+    }
+});
+
+plusBtn.addEventListener("click", () => {
+    let quantity = Number(quantityInput.value);
+    let max = Number(quantityInput.max);
+
+    if (quantity < max) {
+        quantityInput.value = quantity + 1;
+    }
+});
+
+// Prevent invalid manual input
+quantityInput.addEventListener("change", () => {
+    let quantity = Number(quantityInput.value);
+    let min = Number(quantityInput.min);
+    let max = Number(quantityInput.max);
+
+    if (!Number.isInteger(quantity) || quantity < min) {
+        quantityInput.value = min;
+    } else if (quantity > max) {
+        quantityInput.value = max;
+    }
+});
+
+
+
+sizeButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const stock = Number(button.dataset.stock);
+
+        quantityInput.max = stock;
+        quantityInput.value = stock > 0 ? 1 : 0;
+
+        document.getElementById("addToCart").disabled = stock <= 0;
+
+    });
+});
