@@ -33,5 +33,23 @@
 {% include "footer.html" %}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="{% static 'js/main.js' %}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        const searchToggle = document.getElementById('searchToggle');
+        const searchForm = document.getElementById('searchForm');
+
+        searchToggle.addEventListener('click', function () {
+
+            searchForm.classList.toggle('active');
+
+            if (searchForm.classList.contains('active')) {
+                searchForm.querySelector('input').focus();
+            }
+
+        });
+
+    });
+</script>
 </body>
 </html>

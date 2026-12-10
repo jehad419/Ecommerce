@@ -16,7 +16,7 @@ class CartItem(TimeStampMixin):
     cart = models.ForeignKey(
         to=Cart,
         on_delete=models.CASCADE,
-        related_name='item'
+        related_name='items'
     )
     variant = models.ForeignKey(
         to=ProductVariant,

@@ -939,3 +939,180 @@ img {
     line-height: 28px;
     overflow: hidden;
 }
+.about-section {
+    background: #fff;
+    padding: 70px 0 80px;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.about-subtitle {
+    color: #b9956b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.about-content h1 {
+    font-size: 42px;
+    font-weight: 600;
+    margin: 15px 0 25px;
+    color: #222;
+}
+
+.about-intro {
+    font-size: 19px;
+    line-height: 1.8;
+    color: #444;
+}
+
+.about-divider {
+    width: 55px;
+    height: 2px;
+    background: #b9956b;
+    margin: 30px auto;
+}
+
+.about-content p {
+    color: #777;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.about-content h3 {
+    font-size: 19px;
+    font-weight: 500;
+    margin-top: 30px;
+    color: #222;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1000px;
+    margin: 65px auto 0;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 30px 20px;
+    background: #f8f7f4;
+    border: 1px solid #eeeae4;
+}
+
+.feature-item h4 {
+    font-size: 17px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.feature-item p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.7;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        padding: 45px 0;
+    }
+
+    .about-content h1 {
+        font-size: 32px;
+    }
+
+    .about-intro {
+        font-size: 16px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        margin-top: 40px;
+    }
+}
+.search-form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #222;
+    width: 220px;
+    padding: 5px 0;
+}
+
+.search-form input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    font-size: 14px;
+    padding: 5px;
+}
+
+.search-form button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 20px;
+    color: #222;
+}
+
+.search-form button:hover {
+    color: #b9956b;
+}
+.search-container {
+    position: relative;
+}
+
+
+
+
+.search-container {
+    position: relative;
+}
+
+#searchToggle {
+    border: none;
+    background: none;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.search-form {
+    position: absolute;
+    top: 50%;
+    right: 35px;
+    transform: translateY(-50%);
+    width: 280px;
+    display: none;
+    align-items: center;
+    background: white;
+    border: 1px solid #ddd;
+    padding: 8px 12px;
+    z-index: 9999;
+}
+
+.search-form.active {
+    display: flex;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 8px;
+}
+
+.search-form button {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 18px;
+}
