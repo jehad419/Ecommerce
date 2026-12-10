@@ -9,11 +9,29 @@
 
         <div class="collapse navbar-collapse" id="navbar">
             <ul class="navbar-nav mx-auto">
-                <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'product_list' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About Us</a></li>
             </ul>
             <div class="nav-actions">
-                <a href="shop.html"><i class="bi bi-search"></i></a>
+                <div class="search-container">
+                     <form method="GET" class="search-form" id="searchForm">
+                        <input
+                            type="text"
+                            name="q"
+                            placeholder="Search products..."
+                            value="{{ request.GET.q|default:'' }}">
+                        <button type="submit">
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                    </form>
+                    <button type="button" id="searchToggle">
+                        <i class="bi bi-search"></i>
+                    </button>
+
+                   
+
+                </div>
                 <a href="wishlist.html"><i class="bi bi-heart"></i></a>
                 <a href="cart.html" class="position-relative">
                     <i class="bi bi-bag"></i>

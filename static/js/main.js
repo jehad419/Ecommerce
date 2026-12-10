@@ -250,3 +250,4 @@ sizeButtons.forEach(button => {
 
     });
 });
+

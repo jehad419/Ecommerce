@@ -6,12 +6,13 @@
             <strong>{{ review.customer }}</strong>
 
             <div class="rating">
-                {% if review.rating == 5 %}★★★★★
-                {% elif review.rating == 4 %}★★★★☆
-                {% elif review.rating == 3 %}★★★☆☆
-                {% elif review.rating == 2 %}★★☆☆☆
-                {% elif review.rating == 1 %}★☆☆☆☆
-                {% endif %}
+                {% for i in "12345" %}
+                    {% if forloop.counter <= review.rating %}
+                        <span class="text-warning">★</span>
+                    {% else %}
+                        <span class="text-secondary">★</span>
+                    {% endif %}
+                {% endfor %}
             </div>
 
             <p>{{ review.comment }}</p>
@@ -65,7 +66,7 @@
 
         <p>Please login to write a review.</p>
 
-        <a href="{% url 'login' %}" class="btn btn-dark">
+        <a href="#" class="btn btn-dark">
             Login
         </a>
 

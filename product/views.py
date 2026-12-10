@@ -15,7 +15,7 @@ def product_list(request):
     if query:
         products = products.filter(
             Q(product_name__icontains=query) |
-            Q(product_category__icontains=query) |
+            Q(product_category__category_name__icontains=query) |
             Q(description__icontains=query)
         )
     
@@ -89,3 +89,7 @@ def product_detail(request , slug):
        'discount_price':discount_price
     }
     return render(request , "product_detail.html", context)
+
+
+def about(request):
+    return render(request , "about.html")
